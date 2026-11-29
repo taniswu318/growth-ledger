@@ -1,7 +1,7 @@
 {
   "config": {
     "initialScore": 1169,
-    "lastUpdated": "2026-11-29T15:07:59.382Z"
+    "lastUpdated": "2026-11-29T15:09:47.992Z"
   },
   "presets": [
     {
@@ -198,7 +198,7 @@
       "id": "rec_1795964785563_cp9wj",
       "type": "expense",
       "title": "买车模",
-      "points": 123,
+      "points": 210,
       "category": "",
       "timestamp": "2026-11-29T23:06",
       "note": ""
