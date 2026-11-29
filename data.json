@@ -1,7 +1,7 @@
 {
   "config": {
     "initialScore": 1169,
-    "lastUpdated": "2026-11-29T14:35:00.161Z"
+    "lastUpdated": "2026-11-29T15:06:25.563Z"
   },
   "presets": [
     {
@@ -164,6 +164,15 @@
     }
   ],
   "records": [
+    {
+      "id": "rec_1795964785563_cp9wj",
+      "type": "expense",
+      "title": "买车模型",
+      "points": 123,
+      "category": "",
+      "timestamp": "2026-11-29T23:06",
+      "note": ""
+    },
     {
       "id": "rec_1795962900160_77w94",
       "presetId": "p_1786775100157_4ad6",
