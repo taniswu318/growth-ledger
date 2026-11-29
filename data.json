@@ -1,7 +1,7 @@
 {
   "config": {
     "initialScore": 1169,
-    "lastUpdated": "2026-11-29T15:06:53.524Z"
+    "lastUpdated": "2026-11-29T15:07:00.135Z"
   },
   "presets": [
     {
@@ -164,6 +164,16 @@
     }
   ],
   "records": [
+    {
+      "id": "rec_1795964820135_eb77f",
+      "presetId": "p_1789576657093_w8t8",
+      "type": "penalty",
+      "title": "超过11点睡觉",
+      "points": 1,
+      "category": "生活",
+      "timestamp": "2026-11-29T23:07",
+      "note": "快捷清单一键记录"
+    },
     {
       "id": "rec_1795964785563_cp9wj",
       "type": "expense",
