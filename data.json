@@ -1,7 +1,7 @@
 {
   "config": {
     "initialScore": 1169,
-    "lastUpdated": "2026-11-29T15:09:47.992Z"
+    "lastUpdated": "2026-11-30T14:52:45.904Z"
   },
   "presets": [
     {
@@ -164,6 +164,16 @@
     }
   ],
   "records": [
+    {
+      "id": "rec_1796050365904_8en9w",
+      "presetId": "p_1786775100157_4ad6",
+      "type": "reward",
+      "title": "英语跟读",
+      "points": 1,
+      "category": "学习",
+      "timestamp": "2026-11-30T22:52",
+      "note": "快捷清单一键记录"
+    },
     {
       "id": "rec_1795964879382_qy8ce",
       "presetId": "p_1786775170269_d2k7",
