@@ -1,7 +1,7 @@
 {
   "config": {
     "initialScore": 1169,
-    "lastUpdated": "2026-12-01T13:36:33.731Z"
+    "lastUpdated": "2026-12-01T14:36:21.808Z"
   },
   "presets": [
     {
@@ -164,6 +164,16 @@
     }
   ],
   "records": [
+    {
+      "id": "rec_1796135689703_n6hpk",
+      "presetId": "p_1786775136082_4kji",
+      "type": "reward",
+      "title": "洗碗",
+      "points": 1,
+      "category": "生活",
+      "timestamp": "2026-12-01T22:34",
+      "note": "快捷清单一键记录"
+    },
     {
       "id": "rec_1796132193731_2nskj",
       "presetId": "p_1786775888497_zfo3",
@@ -7943,7 +7953,7 @@
     {
       "id": "rec_1786770024528_4h8swy",
       "type": "reward",
-      "title": "看英语视频",
+      "title": "看英语视频30分钟",
       "points": 1,
       "category": "",
       "timestamp": "2026-07-04T13:00",
