@@ -1,7 +1,7 @@
 {
   "config": {
     "initialScore": 1169,
-    "lastUpdated": "2026-12-01T14:36:21.808Z"
+    "lastUpdated": "2026-12-01T14:36:33.397Z"
   },
   "presets": [
     {
@@ -7944,7 +7944,7 @@
     {
       "id": "rec_1786771491925_87fir",
       "type": "reward",
-      "title": "看英语视频",
+      "title": "看英语视频30分钟",
       "points": 1,
       "category": "",
       "timestamp": "2026-07-05T05:24",
