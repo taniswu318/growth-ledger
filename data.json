@@ -1,7 +1,7 @@
 {
   "config": {
     "initialScore": 1169,
-    "lastUpdated": "2026-12-03T13:17:18.563Z"
+    "lastUpdated": "2026-12-03T14:47:54.266Z"
   },
   "presets": [
     {
@@ -164,6 +164,36 @@
     }
   ],
   "records": [
+    {
+      "id": "rec_1796309274266_c5084",
+      "presetId": "p_1786775170269_d2k7",
+      "type": "reward",
+      "title": "做单杠",
+      "points": 1,
+      "category": "健康",
+      "timestamp": "2026-12-03T22:47",
+      "note": "快捷清单一键记录"
+    },
+    {
+      "id": "rec_1796309272006_qbnyw",
+      "presetId": "p_1786775100157_4ad6",
+      "type": "reward",
+      "title": "英语跟读",
+      "points": 1,
+      "category": "学习",
+      "timestamp": "2026-12-03T22:47",
+      "note": "快捷清单一键记录"
+    },
+    {
+      "id": "rec_1796309271144_j8fil",
+      "presetId": "p_1786775136082_4kji",
+      "type": "reward",
+      "title": "洗碗",
+      "points": 1,
+      "category": "生活",
+      "timestamp": "2026-12-03T22:47",
+      "note": "快捷清单一键记录"
+    },
     {
       "id": "rec_1796303838563_qe808",
       "presetId": "p_1789208402236_nyhd",
