@@ -1,7 +1,7 @@
 {
   "config": {
     "initialScore": 1169,
-    "lastUpdated": "2026-12-04T15:24:15.632Z"
+    "lastUpdated": "2026-12-04T15:24:19.808Z"
   },
   "presets": [
     {
@@ -164,6 +164,16 @@
     }
   ],
   "records": [
+    {
+      "id": "rec_1796397859808_i8ut4",
+      "presetId": "p_1786775170269_d2k7",
+      "type": "reward",
+      "title": "做单杠",
+      "points": 1,
+      "category": "健康",
+      "timestamp": "2026-12-04T23:24",
+      "note": "快捷清单一键记录"
+    },
     {
       "id": "rec_1796397855632_zynpx",
       "presetId": "p_1786775888497_zfo3",
