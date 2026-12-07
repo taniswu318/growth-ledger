@@ -1,7 +1,7 @@
 {
   "config": {
     "initialScore": 1169,
-    "lastUpdated": "2026-12-06T15:44:43.308Z"
+    "lastUpdated": "2026-12-07T12:52:42.624Z"
   },
   "presets": [
     {
@@ -164,6 +164,16 @@
     }
   ],
   "records": [
+    {
+      "id": "rec_1796647962624_a86cn",
+      "presetId": "p_1789208402236_nyhd",
+      "type": "reward",
+      "title": "看英语视频60分钟",
+      "points": 2,
+      "category": "学习",
+      "timestamp": "2026-12-07T20:52",
+      "note": "快捷清单一键记录"
+    },
     {
       "id": "rec_1796571883308_zizac",
       "presetId": "p_1792420875853_x9dr",
