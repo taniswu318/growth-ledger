@@ -1,7 +1,7 @@
 {
   "config": {
     "initialScore": 1169,
-    "lastUpdated": "2026-12-10T13:28:29.207Z"
+    "lastUpdated": "2026-12-10T13:29:10.997Z"
   },
   "presets": [
     {
@@ -164,6 +164,16 @@
     }
   ],
   "records": [
+    {
+      "id": "rec_1796909350997_y29mh",
+      "presetId": "p_1786775888497_zfo3",
+      "type": "reward",
+      "title": "看书",
+      "points": 1,
+      "category": "学习",
+      "timestamp": "2026-12-10T21:29",
+      "note": "快捷清单一键记录"
+    },
     {
       "id": "rec_1796909309207_w71fx",
       "presetId": "p_1786775100157_4ad6",
