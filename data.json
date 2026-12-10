@@ -1,7 +1,7 @@
 {
   "config": {
     "initialScore": 1169,
-    "lastUpdated": "2026-12-10T13:29:23.799Z"
+    "lastUpdated": "2026-12-10T14:58:15.873Z"
   },
   "presets": [
     {
@@ -164,6 +164,16 @@
     }
   ],
   "records": [
+    {
+      "id": "rec_1796914695873_d0l6i",
+      "presetId": "p_1786775252370_elml",
+      "type": "reward",
+      "title": "11点钟前睡觉",
+      "points": 1,
+      "category": "生活",
+      "timestamp": "2026-12-10T22:58",
+      "note": "快捷清单一键记录"
+    },
     {
       "id": "rec_1796909363799_wo62p",
       "presetId": "p_1786775170269_d2k7",
