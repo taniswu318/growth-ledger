@@ -1,7 +1,7 @@
 {
   "config": {
     "initialScore": 1169,
-    "lastUpdated": "2026-12-12T15:14:38.904Z"
+    "lastUpdated": "2026-12-12T15:14:59.796Z"
   },
   "presets": [
     {
@@ -164,6 +164,26 @@
     }
   ],
   "records": [
+    {
+      "id": "rec_1797088499796_xteoa",
+      "presetId": "p_1789576657093_w8t8",
+      "type": "penalty",
+      "title": "超过11点睡觉",
+      "points": 1,
+      "category": "生活",
+      "timestamp": "2026-12-12T23:14",
+      "note": "快捷清单一键记录"
+    },
+    {
+      "id": "rec_1797088497768_qdi3f",
+      "presetId": "p_1791174157591_8sz7",
+      "type": "penalty",
+      "title": "没看书",
+      "points": 1,
+      "category": "学习",
+      "timestamp": "2026-12-12T23:14",
+      "note": "快捷清单一键记录"
+    },
     {
       "id": "rec_1797088478904_bmzci",
       "presetId": "p_1786775100157_4ad6",
