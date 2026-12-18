@@ -1,7 +1,7 @@
 {
   "config": {
     "initialScore": 1169,
-    "lastUpdated": "2026-12-18T13:18:41.736Z"
+    "lastUpdated": "2026-12-18T14:59:04.113Z"
   },
   "presets": [
     {
@@ -164,6 +164,16 @@
     }
   ],
   "records": [
+    {
+      "id": "rec_1797605944113_pimvu",
+      "presetId": "p_1786775136082_4kji",
+      "type": "reward",
+      "title": "洗碗",
+      "points": 1,
+      "category": "生活",
+      "timestamp": "2026-12-18T22:59",
+      "note": "快捷清单一键记录"
+    },
     {
       "id": "rec_1797599921736_lk92g",
       "presetId": "p_1786775888497_zfo3",
