@@ -1,7 +1,7 @@
 {
   "config": {
     "initialScore": 1169,
-    "lastUpdated": "2026-12-17T15:54:14.589Z"
+    "lastUpdated": "2026-12-18T13:18:41.736Z"
   },
   "presets": [
     {
@@ -164,6 +164,36 @@
     }
   ],
   "records": [
+    {
+      "id": "rec_1797599921736_lk92g",
+      "presetId": "p_1786775888497_zfo3",
+      "type": "reward",
+      "title": "看书",
+      "points": 1,
+      "category": "学习",
+      "timestamp": "2026-12-18T21:18",
+      "note": "快捷清单一键记录"
+    },
+    {
+      "id": "rec_1797599920588_7x2wu",
+      "presetId": "p_1786775100157_4ad6",
+      "type": "reward",
+      "title": "英语跟读",
+      "points": 1,
+      "category": "学习",
+      "timestamp": "2026-12-18T21:18",
+      "note": "快捷清单一键记录"
+    },
+    {
+      "id": "rec_1797599918437_g2vny",
+      "presetId": "p_1789208402236_nyhd",
+      "type": "reward",
+      "title": "看英语视频60分钟",
+      "points": 2,
+      "category": "学习",
+      "timestamp": "2026-12-18T21:18",
+      "note": "快捷清单一键记录"
+    },
     {
       "id": "rec_1797522854589_z7sux",
       "presetId": "p_1786775170269_d2k7",
