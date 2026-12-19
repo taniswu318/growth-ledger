@@ -1,7 +1,7 @@
 {
   "config": {
     "initialScore": 1169,
-    "lastUpdated": "2026-12-19T15:30:02.559Z"
+    "lastUpdated": "2026-12-19T16:02:32.106Z"
   },
   "presets": [
     {
@@ -164,6 +164,15 @@
     }
   ],
   "records": [
+    {
+      "id": "rec_1797696152105_t6hfw",
+      "type": "penalty",
+      "title": "超过11点半睡觉",
+      "points": 1,
+      "category": "",
+      "timestamp": "2026-12-19T23:55",
+      "note": ""
+    },
     {
       "id": "rec_1797694202559_vuj00",
       "presetId": "p_1789576657093_w8t8",
