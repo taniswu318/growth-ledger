@@ -1,7 +1,7 @@
 {
   "config": {
     "initialScore": 1169,
-    "lastUpdated": "2026-12-19T16:02:32.106Z"
+    "lastUpdated": "2026-12-19T16:03:06.705Z"
   },
   "presets": [
     {
@@ -164,6 +164,24 @@
     }
   ],
   "records": [
+    {
+      "id": "rec_1797696186706_jdb1k",
+      "type": "penalty",
+      "title": "没看书",
+      "points": 1,
+      "category": "",
+      "timestamp": "2026-12-19T23:02",
+      "note": ""
+    },
+    {
+      "id": "rec_1797696186705_abspv",
+      "type": "penalty",
+      "title": "没有跟读",
+      "points": 1,
+      "category": "",
+      "timestamp": "2026-12-19T23:02",
+      "note": ""
+    },
     {
       "id": "rec_1797696152105_t6hfw",
       "type": "penalty",
