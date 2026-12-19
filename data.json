@@ -1,7 +1,7 @@
 {
   "config": {
     "initialScore": 1169,
-    "lastUpdated": "2026-12-19T16:03:06.705Z"
+    "lastUpdated": "2026-12-19T16:03:29.221Z"
   },
   "presets": [
     {
@@ -164,6 +164,15 @@
     }
   ],
   "records": [
+    {
+      "id": "rec_1797696209221_al53h",
+      "type": "reward",
+      "title": "做单杠",
+      "points": 1,
+      "category": "",
+      "timestamp": "2026-12-19T23:03",
+      "note": ""
+    },
     {
       "id": "rec_1797696186706_jdb1k",
       "type": "penalty",
