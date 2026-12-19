@@ -646,7 +646,7 @@
   <!-- ================= JAVASCRIPT LOGIC ================= -->
   <script>
     // Build version generated based on current release timestamp
-    const APP_VERSION = "2026.11.22.2110";
+    const APP_VERSION = "2026.12.19.1808";
 
     const STORAGE_KEY = 'STAR_LEDGER_DATA_V2';
     const GITHUB_CFG_KEY = 'STAR_LEDGER_GH_CONFIG';
@@ -1004,11 +1004,21 @@
           prefix = '-';
         }
 
+        const doneCardClass = isPenalty
+          ? 'bg-rose-50/70 border-rose-200/80 dark:bg-rose-950/30 dark:border-rose-900/50'
+          : 'bg-emerald-50/70 border-emerald-200/80 dark:bg-emerald-950/30 dark:border-emerald-900/50';
+        const doneIconClass = isPenalty
+          ? 'bg-rose-500 text-white shadow-sm shadow-rose-500/30'
+          : 'bg-emerald-500 text-white shadow-sm shadow-emerald-500/30';
+        const doneTitleClass = isPenalty
+          ? 'text-rose-900 dark:text-rose-200 opacity-90'
+          : 'text-emerald-900 dark:text-emerald-200 opacity-90';
+
         const taskCard = document.createElement('div');
         taskCard.setAttribute('data-id', preset.id);
         taskCard.className = `group flex items-center justify-between p-3.5 rounded-2xl border transition select-none ${
           isDone 
-            ? 'bg-emerald-50/70 border-emerald-200/80 dark:bg-emerald-950/30 dark:border-emerald-900/50' 
+            ? doneCardClass
             : 'bg-slate-50/90 hover:bg-slate-100 dark:bg-slate-850 dark:hover:bg-slate-800 border-slate-200/80 dark:border-slate-800'
         }`;
 
@@ -1020,7 +1030,7 @@
             
             <div class="w-7 h-7 rounded-xl flex items-center justify-center transition-all flex-shrink-0 ${
               isDone 
-                ? 'bg-emerald-500 text-white shadow-sm shadow-emerald-500/30' 
+                ? doneIconClass
                 : 'border-2 border-slate-300 dark:border-slate-600 text-slate-400 group-hover:border-indigo-400'
             }">
               <i data-lucide="${isDone ? 'check' : 'zap'}" class="w-4 h-4 ${isDone ? 'stroke-[3]' : ''}"></i>
@@ -1029,7 +1039,7 @@
             <div class="min-w-0 pr-1">
               <span class="text-sm font-bold tracking-tight block truncate ${
                 isDone 
-                  ? 'text-emerald-900 dark:text-emerald-200 opacity-90' 
+                  ? doneTitleClass
                   : 'text-slate-800 dark:text-slate-200'
               }">${preset.title}</span>
               ${preset.category ? `<span class="text-xs text-slate-400">${preset.category}</span>` : ''}
