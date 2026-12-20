@@ -1,7 +1,7 @@
 {
   "config": {
     "initialScore": 1169,
-    "lastUpdated": "2026-12-20T14:36:12.210Z"
+    "lastUpdated": "2026-12-20T14:36:29.236Z"
   },
   "presets": [
     {
@@ -164,15 +164,6 @@
     }
   ],
   "records": [
-    {
-      "id": "rec_1797777372210_0clef",
-      "type": "expense",
-      "title": "买车模",
-      "points": 140,
-      "category": "",
-      "timestamp": "2026-12-20T22:36",
-      "note": ""
-    },
     {
       "id": "rec_1797696209221_al53h",
       "type": "reward",
