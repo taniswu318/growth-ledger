@@ -1,7 +1,7 @@
 {
   "config": {
     "initialScore": 1169,
-    "lastUpdated": "2026-12-20T15:33:59.032Z"
+    "lastUpdated": "2026-12-20T15:34:07.667Z"
   },
   "presets": [
     {
@@ -164,6 +164,15 @@
     }
   ],
   "records": [
+    {
+      "id": "rec_1797780847667_69xg1",
+      "type": "penalty",
+      "title": "没看英语视频60分钟",
+      "points": 2,
+      "category": "",
+      "timestamp": "2026-12-20T23:34",
+      "note": ""
+    },
     {
       "id": "rec_1797780839032_c74xc",
       "presetId": "p_1791174157591_8sz7",
