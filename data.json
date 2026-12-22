@@ -1,7 +1,7 @@
 {
   "config": {
     "initialScore": 1169,
-    "lastUpdated": "2026-12-22T13:23:33.664Z"
+    "lastUpdated": "2026-12-22T14:56:14.096Z"
   },
   "presets": [
     {
@@ -164,6 +164,15 @@
     }
   ],
   "records": [
+    {
+      "id": "rec_1797951374096_1rahg",
+      "type": "reward",
+      "title": "看英语视频30分钟",
+      "points": 1,
+      "category": "",
+      "timestamp": "2026-12-22T22:56",
+      "note": ""
+    },
     {
       "id": "rec_1797945813664_rr5qt",
       "presetId": "p_1786775070190_00c5",
