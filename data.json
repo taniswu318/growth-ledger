@@ -1,7 +1,7 @@
 {
   "config": {
     "initialScore": 1169,
-    "lastUpdated": "2026-12-23T13:37:41.203Z"
+    "lastUpdated": "2026-12-23T14:04:41.892Z"
   },
   "presets": [
     {
@@ -164,6 +164,26 @@
     }
   ],
   "records": [
+    {
+      "id": "rec_1798034681892_uhrk2",
+      "presetId": "p_1786775100157_4ad6",
+      "type": "reward",
+      "title": "英语跟读",
+      "points": 1,
+      "category": "学习",
+      "timestamp": "2026-12-23T22:04",
+      "note": "快捷清单一键记录"
+    },
+    {
+      "id": "rec_1798034680618_zonmi",
+      "presetId": "p_1786775888497_zfo3",
+      "type": "reward",
+      "title": "看书",
+      "points": 1,
+      "category": "学习",
+      "timestamp": "2026-12-23T22:04",
+      "note": "快捷清单一键记录"
+    },
     {
       "id": "rec_1798033061203_bepzu",
       "presetId": "p_1789208402236_nyhd",
