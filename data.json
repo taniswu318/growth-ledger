@@ -1,7 +1,7 @@
 {
   "config": {
     "initialScore": 1169,
-    "lastUpdated": "2026-12-25T12:32:57.125Z"
+    "lastUpdated": "2026-12-25T12:33:01.984Z"
   },
   "presets": [
     {
@@ -169,7 +169,7 @@
       "presetId": "p_1786775070190_00c5",
       "type": "reward",
       "title": "运动",
-      "points": 2,
+      "points": 1,
       "category": "健康",
       "timestamp": "2026-12-25T20:32",
       "note": "快捷清单一键记录"
