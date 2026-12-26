@@ -1,7 +1,7 @@
 {
   "config": {
     "initialScore": 1169,
-    "lastUpdated": "2026-12-25T16:01:03.513Z"
+    "lastUpdated": "2026-12-26T14:55:59.773Z"
   },
   "presets": [
     {
@@ -164,6 +164,16 @@
     }
   ],
   "records": [
+    {
+      "id": "rec_1798296959773_491v4",
+      "presetId": "p_1786775070190_00c5",
+      "type": "reward",
+      "title": "运动",
+      "points": 2,
+      "category": "健康",
+      "timestamp": "2026-12-26T22:55",
+      "note": "快捷清单一键记录"
+    },
     {
       "id": "rec_1798214463513_oejs0",
       "type": "reward",
