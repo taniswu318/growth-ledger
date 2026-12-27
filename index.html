@@ -639,7 +639,7 @@
   <!-- ================= JAVASCRIPT LOGIC ================= -->
   <script>
     // Build version generated based on current release timestamp
-    const APP_VERSION = "2026.12.27.1405";
+    const APP_VERSION = "2026.12.27.1445";
 
     const STORAGE_KEY = 'STAR_LEDGER_DATA_V2';
     const GITHUB_CFG_KEY = 'STAR_LEDGER_GH_CONFIG';
@@ -2298,16 +2298,24 @@
         body: options.body ? JSON.stringify(options.body) : undefined
       });
       if (!res.ok) {
-        const err = new Error(`GitHub Gist API error: ${res.status}`);
+        let detail = '';
+        try { detail = (await res.json()).message || ''; } catch (e) {}
+        const err = new Error(`GitHub Gist API error: ${res.status} ${detail}`);
         err.status = res.status;
+        err.detail = detail;
+        err.step = `${options.method || 'GET'} ${path}`;
         throw err;
       }
       return res.status === 204 ? null : res.json();
     }
 
     function gistErrorHint(err) {
-      if (err && err.status === 401) return 'Token 无效或已过期';
-      if (err && (err.status === 403 || err.status === 404)) return 'Token 缺少 gist 权限（需经典 Token 勾选 gist）或触发限流';
+      const where = err && err.step ? ` [${err.step}]` : '';
+      const detail = err && err.detail ? `: ${err.detail}` : '';
+      if (err && err.status === 401) return `Token 无效或已过期 (401${detail})${where}`;
+      if (err && err.status === 403) return `GitHub 拒绝 (403${detail})，多半是 Token 类型/权限不支持 Gist 写入${where}`;
+      if (err && err.status === 404) return `找不到或无权访问 (404${detail})，细粒度 Token 不支持 Gist，需经典 Token 勾选 gist${where}`;
+      if (err && err.status) return `HTTP ${err.status}${detail}${where}`;
       return '请检查网络或 Token';
     }
 
@@ -2325,11 +2333,15 @@
           return;
         }
         const scopes = res.headers.get('X-OAuth-Scopes');
-        if (scopes !== null && !/(^|,)\s*gist\s*(,|$)/.test(scopes)) {
-          showToast('⚠️ Token 能登录但没有 gist 权限，请换带 gist 的经典 Token');
+        if (scopes === null || scopes === '') {
+          showToast('⚠️ 这个 Token 没有返回权限范围，很可能是细粒度 Token——它不支持 Gist 写入，请换经典 Token 并勾选 gist');
           return;
         }
-        showToast('✅ 连接成功！Token 具备 Gist 访问');
+        if (!/(^|,)\s*gist\s*(,|$)/.test(scopes)) {
+          showToast(`⚠️ Token 权限范围是 [${scopes}]，没有 gist，请换带 gist 的经典 Token`);
+          return;
+        }
+        showToast(`✅ 连接成功！Token 权限范围 [${scopes}]`);
       } catch (e) {
         showToast('❌ 网络请求失败，请检查网络/代理');
       }
