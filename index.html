@@ -530,29 +530,22 @@
         <div class="p-4 rounded-2xl bg-indigo-50/50 dark:bg-indigo-950/30 border border-indigo-100 dark:border-indigo-900/40 space-y-3.5">
           <div class="flex items-center justify-between">
             <h4 class="text-base font-bold text-indigo-950 dark:text-indigo-200 flex items-center gap-2">
-              <i data-lucide="github" class="w-4 h-4"></i> GitHub 仓库同步配置
+              <i data-lucide="github" class="w-4 h-4"></i> GitHub Secret Gist 云端存档
             </h4>
           </div>
           <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
-            保存配置后将<b>自动从 GitHub 拉取最新账本</b>，确保多设备数据双向统一。
+            账本数据保存在一个<b>不公开列出的 Secret Gist</b> 里，不再放在公开仓库中。填入带 <b>gist 权限的经典 Token</b>（和 NitroWord 用的那个一样）后点同步，首次会自动创建 Gist 并把现有数据搬过去；Gist ID 留空即可自动匹配。
           </p>
+          <p id="gistStatusLine" class="text-xs font-mono text-slate-400 dark:text-slate-500 break-all"></p>
 
           <div class="space-y-3">
             <div>
-              <label class="block text-xs font-semibold text-slate-500 mb-1">GitHub 用户名 (Owner)</label>
-              <input type="text" id="ghOwner" placeholder="例如: yourname" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm" />
+              <label class="block text-xs font-semibold text-slate-500 mb-1">Gist ID（可留空，自动查找/创建）</label>
+              <input type="text" id="ghGistId" placeholder="留空自动匹配" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-mono" />
             </div>
             <div>
-              <label class="block text-xs font-semibold text-slate-500 mb-1">仓库名称 (Repo Name)</label>
-              <input type="text" id="ghRepo" placeholder="例如: score-ledger" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm" />
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-slate-500 mb-1">分支 (Branch)</label>
-              <input type="text" id="ghBranch" value="main" placeholder="main" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm" />
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-slate-500 mb-1">Personal Access Token</label>
-              <input type="password" id="ghToken" placeholder="ghp_xxxxxxxxxxxx" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-mono" />
+              <label class="block text-xs font-semibold text-slate-500 mb-1">Personal Access Token（经典版，需勾选 gist）</label>
+              <input type="password" id="ghToken" placeholder="ghp_..." class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-mono" />
             </div>
           </div>
 
@@ -646,7 +639,7 @@
   <!-- ================= JAVASCRIPT LOGIC ================= -->
   <script>
     // Build version generated based on current release timestamp
-    const APP_VERSION = "2026.12.19.1808";
+    const APP_VERSION = "2026.12.27.1405";
 
     const STORAGE_KEY = 'STAR_LEDGER_DATA_V2';
     const GITHUB_CFG_KEY = 'STAR_LEDGER_GH_CONFIG';
@@ -665,11 +658,11 @@
       owner: '',
       repo: '',
       branch: 'main',
+      gistId: '',
       token: ''
     };
 
     let currentTab = 'all';
-    let fileSha = null;
     let isSyncing = false;
     let chartMode = 'day';
     let analyticsChartInstance = null;
@@ -815,7 +808,7 @@
       initTheme();
       lucide.createIcons();
 
-      if (ghConfig.token && ghConfig.owner && ghConfig.repo) {
+      if (ghConfig.token) {
         smartSync(true);
       }
     });
@@ -876,10 +869,9 @@
         const savedGh = localStorage.getItem(GITHUB_CFG_KEY);
         if (savedGh) {
           ghConfig = JSON.parse(savedGh);
-          document.getElementById('ghOwner').value = ghConfig.owner || '';
-          document.getElementById('ghRepo').value = ghConfig.repo || '';
-          document.getElementById('ghBranch').value = ghConfig.branch || 'main';
+          document.getElementById('ghGistId').value = ghConfig.gistId || '';
           document.getElementById('ghToken').value = ghConfig.token || '';
+          updateGistStatusLine();
         }
       } catch (e) {
         console.error("Failed to load storage", e);
@@ -2254,20 +2246,35 @@
       triggerBackgroundSync();
     }
 
-    // GitHub API Sync
-    function saveGitHubConfigOnly() {
-      ghConfig.owner = document.getElementById('ghOwner').value.trim();
-      ghConfig.repo = document.getElementById('ghRepo').value.trim();
-      ghConfig.branch = document.getElementById('ghBranch').value.trim() || 'main';
-      ghConfig.token = document.getElementById('ghToken').value.trim();
+    // ================= GitHub Secret Gist Sync =================
+    // Ledger data lives in a secret (unlisted) Gist, one file:
+    //   growth-ledger-data.json
+    // First connect auto-discovers an existing Gist by description/filename,
+    // or creates a new secret one seeded with the newest data available
+    // (local storage vs. the legacy public repo data.json, whichever is newer).
+    const GIST_DESCRIPTION = 'Growth Ledger · 成长账本云端存档';
+    const GIST_FILENAME = 'growth-ledger-data.json';
 
+    function persistGhConfig() {
       localStorage.setItem(GITHUB_CFG_KEY, JSON.stringify(ghConfig));
+    }
+
+    function updateGistStatusLine() {
+      const el = document.getElementById('gistStatusLine');
+      if (el) el.textContent = ghConfig.gistId ? `当前 Gist ID: ${ghConfig.gistId}` : '尚未绑定 Gist，同步时将自动查找或创建';
+    }
+
+    function saveGitHubConfigOnly() {
+      ghConfig.gistId = document.getElementById('ghGistId').value.trim();
+      ghConfig.token = document.getElementById('ghToken').value.trim();
+      persistGhConfig();
+      updateGistStatusLine();
     }
 
     async function saveAndPullGitHubConfig() {
       saveGitHubConfigOnly();
-      if (!ghConfig.token || !ghConfig.owner || !ghConfig.repo) {
-        showToast('请先填写完整仓库与 Token');
+      if (!ghConfig.token) {
+        showToast('请先填写 Token');
         return;
       }
       showToast('正在连接并同步云端数据...');
@@ -2275,25 +2282,54 @@
       closeModal('settingsModal');
     }
 
+    function gistHeaders(hasBody = false) {
+      const h = {
+        'Authorization': `Bearer ${ghConfig.token}`,
+        'Accept': 'application/vnd.github+json'
+      };
+      if (hasBody) h['Content-Type'] = 'application/json';
+      return h;
+    }
+
+    async function gistApi(path, options = {}) {
+      const res = await fetch(`https://api.github.com${path}`, {
+        method: options.method || 'GET',
+        headers: gistHeaders(Boolean(options.body)),
+        body: options.body ? JSON.stringify(options.body) : undefined
+      });
+      if (!res.ok) {
+        const err = new Error(`GitHub Gist API error: ${res.status}`);
+        err.status = res.status;
+        throw err;
+      }
+      return res.status === 204 ? null : res.json();
+    }
+
+    function gistErrorHint(err) {
+      if (err && err.status === 401) return 'Token 无效或已过期';
+      if (err && (err.status === 403 || err.status === 404)) return 'Token 缺少 gist 权限（需经典 Token 勾选 gist）或触发限流';
+      return '请检查网络或 Token';
+    }
+
     async function testGitHubConnection() {
       saveGitHubConfigOnly();
-      if (!ghConfig.token || !ghConfig.owner || !ghConfig.repo) {
-        showToast('请先填写完整仓库与 Token');
+      if (!ghConfig.token) {
+        showToast('请先填写 Token');
         return;
       }
       showToast('正在测试连接 GitHub...');
       try {
-        const res = await fetch(`https://api.github.com/repos/${ghConfig.owner}/${ghConfig.repo}`, {
-          headers: {
-            'Authorization': `Bearer ${ghConfig.token}`,
-            'Accept': 'application/vnd.github.v3+json'
-          }
-        });
-        if (res.ok) {
-          showToast('✅ 连接成功！仓库正常访问');
-        } else {
-          showToast(`❌ 连接失败: HTTP ${res.status}`);
+        const res = await fetch('https://api.github.com/gists?per_page=1', { headers: gistHeaders() });
+        if (!res.ok) {
+          showToast(`❌ 连接失败: HTTP ${res.status}（${gistErrorHint({ status: res.status })}）`);
+          return;
         }
+        const scopes = res.headers.get('X-OAuth-Scopes');
+        if (scopes !== null && !/(^|,)\s*gist\s*(,|$)/.test(scopes)) {
+          showToast('⚠️ Token 能登录但没有 gist 权限，请换带 gist 的经典 Token');
+          return;
+        }
+        showToast('✅ 连接成功！Token 具备 Gist 访问');
       } catch (e) {
         showToast('❌ 网络请求失败，请检查网络/代理');
       }
@@ -2301,7 +2337,7 @@
 
     let syncDebounceTimer = null;
     function triggerBackgroundSync() {
-      if (!ghConfig.token || !ghConfig.owner || !ghConfig.repo) return;
+      if (!ghConfig.token) return;
       clearTimeout(syncDebounceTimer);
       syncDebounceTimer = setTimeout(() => {
         smartSync(true);
@@ -2323,33 +2359,130 @@
       }
     }
 
-    // Fetch the remote ledger using the raw media type.
-    // Unlike the default JSON response, raw supports files up to 100 MB,
-    // and the ETag header carries the blob SHA needed for the next PUT.
-    async function fetchLedgerFromGitHub() {
-      const getUrl = `https://api.github.com/repos/${ghConfig.owner}/${ghConfig.repo}/contents/data.json?ref=${ghConfig.branch}&_t=${Date.now()}`;
-      const getRes = await fetch(getUrl, {
-        headers: {
-          'Authorization': `Bearer ${ghConfig.token}`,
-          'Accept': 'application/vnd.github.raw+json'
+    function ledgerTime(data) {
+      return new Date((data && data.config && data.config.lastUpdated) || 0).getTime() || 0;
+    }
+
+    function isValidLedger(data) {
+      return Boolean(data && Array.isArray(data.records));
+    }
+
+    // One-time migration seed: the legacy public repo data.json, if configured.
+    async function fetchLegacyRepoLedger() {
+      if (!ghConfig.owner || !ghConfig.repo) return null;
+      try {
+        const url = `https://api.github.com/repos/${ghConfig.owner}/${ghConfig.repo}/contents/data.json?ref=${ghConfig.branch || 'main'}&_t=${Date.now()}`;
+        const res = await fetch(url, {
+          headers: { 'Authorization': `Bearer ${ghConfig.token}`, 'Accept': 'application/vnd.github.raw+json' }
+        });
+        if (!res.ok) return null;
+        const data = JSON.parse(await res.text());
+        return isValidLedger(data) ? data : null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    async function pickSeedData() {
+      const local = isValidLedger(appData) && appData.records.length > 0 ? appData : null;
+      const legacy = await fetchLegacyRepoLedger();
+      if (local && legacy) return ledgerTime(legacy) > ledgerTime(local) ? legacy : local;
+      return local || legacy || appData;
+    }
+
+    async function discoverGist() {
+      const gists = await gistApi('/gists?per_page=100');
+      if (!Array.isArray(gists)) return null;
+      return gists.find(g => g && g.description === GIST_DESCRIPTION)
+        || gists.find(g => g && g.files && g.files[GIST_FILENAME])
+        || null;
+    }
+
+    // Returns { gist, created } — creates a secret Gist seeded with the
+    // newest available data when none exists yet.
+    async function ensureGist() {
+      if (ghConfig.gistId) {
+        try {
+          const gist = await gistApi(`/gists/${encodeURIComponent(ghConfig.gistId)}`);
+          return { gist, created: false };
+        } catch (e) {
+          if (e.status !== 404) throw e;
+          ghConfig.gistId = '';
+          persistGhConfig();
+        }
+      }
+      const found = await discoverGist();
+      if (found) {
+        ghConfig.gistId = found.id;
+        persistGhConfig();
+        updateGistStatusLine();
+        const gist = await gistApi(`/gists/${encodeURIComponent(found.id)}`);
+        return { gist, created: false };
+      }
+      const seed = await pickSeedData();
+      const gist = await gistApi('/gists', {
+        method: 'POST',
+        body: {
+          description: GIST_DESCRIPTION,
+          public: false,
+          files: { [GIST_FILENAME]: { content: JSON.stringify(seed, null, 2) } }
         }
       });
+      ghConfig.gistId = gist.id;
+      persistGhConfig();
+      updateGistStatusLine();
+      return { gist, created: true };
+    }
 
-      if (getRes.status !== 200) {
-        const err = new Error(`GitHub API error: ${getRes.status}`);
-        err.status = getRes.status;
+    async function readGistLedger(gist) {
+      const file = gist && gist.files && gist.files[GIST_FILENAME];
+      if (!file) {
+        const err = new Error('Gist 中还没有账本文件');
+        err.status = 404;
         throw err;
       }
+      let text = file.content;
+      if (file.truncated && file.raw_url) {
+        const res = await fetch(file.raw_url);
+        if (!res.ok) throw new Error(`读取 Gist 原始文件失败: ${res.status}`);
+        text = await res.text();
+      }
+      const data = JSON.parse(text);
+      if (!isValidLedger(data)) throw new Error('Gist 中的账本数据格式不匹配');
+      return data;
+    }
 
-      const etag = getRes.headers.get('ETag');
-      const sha = etag ? etag.replace(/^"|"$/g, '') : null;
-      const text = await getRes.text();
-      return { data: JSON.parse(text), sha };
+    async function fetchLedgerFromGitHub() {
+      const { gist, created } = await ensureGist();
+      const data = await readGistLedger(gist);
+      return { data, created };
+    }
+
+    async function rawPushToGitHub() {
+      const { gist, created } = await ensureGist();
+      if (created) {
+        // Just created: it was seeded with the newest data. Only push when
+        // local is strictly newer than what was seeded.
+        const seeded = await readGistLedger(gist).catch(() => null);
+        if (seeded && ledgerTime(seeded) >= ledgerTime(appData)) return;
+      }
+      await gistApi(`/gists/${encodeURIComponent(ghConfig.gistId)}`, {
+        method: 'PATCH',
+        body: { files: { [GIST_FILENAME]: { content: JSON.stringify(appData, null, 2) } } }
+      });
+    }
+
+    function adoptRemoteData(remoteData) {
+      appData = remoteData;
+      if (!Array.isArray(appData.presets)) appData.presets = [];
+      // Preserve the remote timestamp so the next sync doesn't bounce back.
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+      renderAll();
     }
 
     async function smartSync(silent = false) {
       if (isSyncing) return;
-      if (!ghConfig.token || !ghConfig.owner || !ghConfig.repo) {
+      if (!ghConfig.token) {
         if (!silent) {
           openSettingsModal();
           showToast('请先配置 GitHub Token');
@@ -2361,117 +2494,59 @@
       updateSyncBadge('syncing', '正在拉取与同步...');
 
       try {
-        let remoteData = null;
-        try {
-          const remote = await fetchLedgerFromGitHub();
-          remoteData = remote.data;
-          fileSha = remote.sha || fileSha;
-        } catch (getErr) {
-          if (getErr.status === 404) {
-            updateSyncBadge('syncing', '正在初始化云端...');
-            fileSha = null;
-            await rawPushToGitHub();
-            updateSyncBadge('success', '云端已创建');
-            if (!silent) showToast('✅ 成功创建并推送到云端！');
-            return;
-          }
-          throw getErr;
-        }
-
-        const remoteTime = new Date((remoteData.config && remoteData.config.lastUpdated) || 0).getTime();
-        const localTime = new Date((appData.config && appData.config.lastUpdated) || 0).getTime();
+        const remote = await fetchLedgerFromGitHub();
+        const remoteData = remote.data;
+        const remoteTime = ledgerTime(remoteData);
+        const localTime = ledgerTime(appData);
 
         if (localTime > remoteTime) {
           updateSyncBadge('syncing', '正在推送最新更改...');
           await rawPushToGitHub();
           updateSyncBadge('success', '云端已同步');
-          if (!silent) showToast('✅ 成功推送至云端！');
+          if (!silent) showToast('✅ 成功推送至 Secret Gist！');
         } else if (remoteTime > localTime) {
-          appData = remoteData;
-          if (!Array.isArray(appData.presets)) appData.presets = [];
-          saveLocalStorage();
-          renderAll();
-          updateSyncBadge('success', '已拉取云端最新数据');
-          if (!silent) showToast('✅ 成功拉取云端数据！');
+          adoptRemoteData(remoteData);
+          updateSyncBadge('success', remote.created ? '已迁移至 Secret Gist' : '已拉取云端最新数据');
+          if (!silent) showToast(remote.created ? '✅ 数据已搬入 Secret Gist！' : '✅ 成功拉取云端数据！');
         } else {
-          updateSyncBadge('success', '数据已是最新');
-          if (!silent) showToast('✅ 两端数据已同步');
+          updateSyncBadge('success', remote.created ? '已迁移至 Secret Gist' : '数据已是最新');
+          if (!silent) showToast(remote.created ? '✅ 数据已搬入 Secret Gist！' : '✅ 两端数据已同步');
         }
-
       } catch (err) {
         console.error("Sync error:", err);
         updateSyncBadge('error', '同步异常 (离线)');
-        if (!silent) showToast('❌ 同步失败，请检查网络或 Token');
+        if (!silent) showToast(`❌ 同步失败：${gistErrorHint(err)}`);
       } finally {
         isSyncing = false;
       }
     }
 
-    async function rawPushToGitHub() {
-      const contentStr = JSON.stringify(appData, null, 2);
-      const contentBase64 = btoa(unescape(encodeURIComponent(contentStr)));
-
-      const putUrl = `https://api.github.com/repos/${ghConfig.owner}/${ghConfig.repo}/contents/data.json`;
-      const bodyPayload = {
-        message: `Sync ledger: ${new Date().toLocaleString()}`,
-        content: contentBase64,
-        branch: ghConfig.branch || 'main'
-      };
-      if (fileSha) {
-        bodyPayload.sha = fileSha;
-      }
-
-      const putRes = await fetch(putUrl, {
-        method: 'PUT',
-        headers: {
-          'Authorization': `Bearer ${ghConfig.token}`,
-          'Content-Type': 'application/json',
-          'Accept': 'application/vnd.github.v3+json'
-        },
-        body: JSON.stringify(bodyPayload)
-      });
-
-      if (putRes.ok) {
-        const result = await putRes.json();
-        fileSha = result.content.sha;
-      } else {
-        throw new Error(`Push failed: ${putRes.status}`);
-      }
-    }
-
     async function forcePullFromGitHub() {
-      if (!confirm('确定要从云端重新拉取并覆盖当前本地记录吗？')) return;
+      if (!confirm('确定要从云端 Secret Gist 重新拉取并覆盖当前本地记录吗？')) return;
       try {
         showToast('正在从云端拉取...');
         const remote = await fetchLedgerFromGitHub();
-        fileSha = remote.sha || fileSha;
-        appData = remote.data;
-        if (!Array.isArray(appData.presets)) appData.presets = [];
-        saveLocalStorage();
-        renderAll();
+        adoptRemoteData(remote.data);
         showToast('✅ 已成功从云端恢复覆盖');
         closeModal('settingsModal');
       } catch (e) {
-        showToast(e.status === 404 ? '❌ 云端还没有数据文件' : '❌ 网络请求失败');
+        showToast(e.status === 404 ? '❌ 云端还没有账本数据' : `❌ 拉取失败：${gistErrorHint(e)}`);
       }
     }
 
     async function forcePushToGitHub() {
-      if (!confirm('确定要用当前本地数据强制覆盖云端吗？')) return;
+      if (!confirm('确定要用当前本地数据强制覆盖云端 Secret Gist 吗？')) return;
       try {
         showToast('正在推送至云端...');
-        try {
-          const remote = await fetchLedgerFromGitHub();
-          fileSha = remote.sha || null;
-        } catch (e) {
-          if (e.status !== 404) throw e;
-          fileSha = null;
-        }
-        await rawPushToGitHub();
+        await ensureGist();
+        await gistApi(`/gists/${encodeURIComponent(ghConfig.gistId)}`, {
+          method: 'PATCH',
+          body: { files: { [GIST_FILENAME]: { content: JSON.stringify(appData, null, 2) } } }
+        });
         showToast('✅ 已成功强制推送到云端');
         closeModal('settingsModal');
       } catch (e) {
-        showToast('❌ 推送失败');
+        showToast(`❌ 推送失败：${gistErrorHint(e)}`);
       }
     }
 
