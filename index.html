@@ -536,7 +536,7 @@
           <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
             账本数据保存在一个<b>不公开列出的 Secret Gist</b> 里，不再放在公开仓库中。填入带 <b>gist 权限的经典 Token</b>（和 NitroWord 用的那个一样）后点同步，首次会自动创建 Gist 并把现有数据搬过去；Gist ID 留空即可自动匹配。
           </p>
-          <p id="gistStatusLine" class="text-xs font-mono text-slate-400 dark:text-slate-500 break-all"></p>
+          <p id="gistStatusLine" onclick="copyGistId()" title="点击复制 Gist ID" class="text-xs font-mono text-slate-400 dark:text-slate-500 break-all select-all cursor-pointer active:text-indigo-500"></p>
 
           <div class="space-y-3">
             <div>
@@ -639,7 +639,7 @@
   <!-- ================= JAVASCRIPT LOGIC ================= -->
   <script>
     // Build version generated based on current release timestamp
-    const APP_VERSION = "2026.12.27.1445";
+    const APP_VERSION = "2026.12.27.1455";
 
     const STORAGE_KEY = 'STAR_LEDGER_DATA_V2';
     const GITHUB_CFG_KEY = 'STAR_LEDGER_GH_CONFIG';
@@ -2261,7 +2261,26 @@
 
     function updateGistStatusLine() {
       const el = document.getElementById('gistStatusLine');
-      if (el) el.textContent = ghConfig.gistId ? `当前 Gist ID: ${ghConfig.gistId}` : '尚未绑定 Gist，同步时将自动查找或创建';
+      if (el) el.textContent = ghConfig.gistId ? `当前 Gist ID: ${ghConfig.gistId}（点击复制）` : '尚未绑定 Gist，同步时将自动查找或创建';
+    }
+
+    async function copyGistId() {
+      if (!ghConfig.gistId) return;
+      try {
+        await navigator.clipboard.writeText(ghConfig.gistId);
+        showToast('Gist ID 已复制');
+      } catch (e) {
+        // Clipboard API unavailable: fall back to selecting the text
+        const el = document.getElementById('gistStatusLine');
+        if (el) {
+          const range = document.createRange();
+          range.selectNodeContents(el);
+          const sel = window.getSelection();
+          sel.removeAllRanges();
+          sel.addRange(range);
+        }
+        showToast('已选中，长按即可复制');
+      }
     }
 
     function saveGitHubConfigOnly() {
